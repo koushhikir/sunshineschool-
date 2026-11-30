@@ -4,23 +4,23 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { ADMISSION_GOOGLE_FORM_URL, SCHOOL_INFO } from "@/data/schoolData";
+import { ADMISSION_GOOGLE_FORM_URL, SCHOOL_INFO, withBasePath } from "@/data/schoolData";
 
 const ORBIT_PHOTOS = [
-  { id: "o1", src: "/images/gallery/gal15.jpg", alt: "Montessori wooden puzzles and guides" },
-  { id: "o2", src: "/images/gallery/gal13.jpg", alt: "Prepared Montessori classroom" },
-  { id: "o3", src: "/images/gallery/gal16.jpg", alt: "Early numeracy 1 to 10 sequencing" },
-  { id: "o4", src: "/images/gallery/gal22.jpg", alt: "Morning circle on the mat" },
-  { id: "o5", src: "/images/gallery/gal20.jpg", alt: "Market place role-play" },
-  { id: "o6", src: "/images/gallery/gal2.jpg", alt: "Indoor activity and play studio" },
-  { id: "o7", src: "/images/gallery/gal11.jpg", alt: "Basanta Utsav flower celebration" },
-  { id: "o8", src: "/images/gallery/gal1.jpg", alt: "Cultural celebration dress-up" },
-  { id: "o9", src: "/images/gallery/gal5.jpg", alt: "Annual Sports Day sunflower march" },
-  { id: "o10", src: "/images/gallery/gal14.jpg", alt: "Indoor discovery studio" },
-  { id: "o11", src: "/images/gallery/gal3.jpg", alt: "Annual Sports Day track start" },
-  { id: "o12", src: "/images/gallery/gal6.jpg", alt: "Sports Day medal ceremony" },
-  { id: "o13", src: "/images/gallery/gal18.jpg", alt: "Pom-pom warm-up on the lawn" },
-  { id: "o14", src: "/images/gallery/gal21.jpg", alt: "Janmashtami circle on the mat" },
+  { id: "o1", src: withBasePath("/images/gallery/gal15.jpg"), alt: "Montessori wooden puzzles and guides" },
+  { id: "o2", src: withBasePath("/images/gallery/gal13.jpg"), alt: "Prepared Montessori classroom" },
+  { id: "o3", src: withBasePath("/images/gallery/gal16.jpg"), alt: "Early numeracy 1 to 10 sequencing" },
+  { id: "o4", src: withBasePath("/images/gallery/gal22.jpg"), alt: "Morning circle on the mat" },
+  { id: "o5", src: withBasePath("/images/gallery/gal20.jpg"), alt: "Market place role-play" },
+  { id: "o6", src: withBasePath("/images/gallery/gal2.jpg"), alt: "Indoor activity and play studio" },
+  { id: "o7", src: withBasePath("/images/gallery/gal11.jpg"), alt: "Basanta Utsav flower celebration" },
+  { id: "o8", src: withBasePath("/images/gallery/gal1.jpg"), alt: "Cultural celebration dress-up" },
+  { id: "o9", src: withBasePath("/images/gallery/gal5.jpg"), alt: "Annual Sports Day sunflower march" },
+  { id: "o10", src: withBasePath("/images/gallery/gal14.jpg"), alt: "Indoor discovery studio" },
+  { id: "o11", src: withBasePath("/images/gallery/gal3.jpg"), alt: "Annual Sports Day track start" },
+  { id: "o12", src: withBasePath("/images/gallery/gal6.jpg"), alt: "Sports Day medal ceremony" },
+  { id: "o13", src: withBasePath("/images/gallery/gal18.jpg"), alt: "Pom-pom warm-up on the lawn" },
+  { id: "o14", src: withBasePath("/images/gallery/gal21.jpg"), alt: "Janmashtami circle on the mat" },
 ];
 
 // True = letter sits IN FRONT of the orbiting ring (z-20); False = behind (z-0)

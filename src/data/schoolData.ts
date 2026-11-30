@@ -1,3 +1,12 @@
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "/ssm";
+
+export function withBasePath(path: string): string {
+  if (!path.startsWith("/") || (BASE_PATH && path.startsWith(`${BASE_PATH}/`))) {
+    return path;
+  }
+  return `${BASE_PATH}${path}`;
+}
+
 export const ADMISSION_GOOGLE_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSf9jVz9MLGPdHSnPKs_L4uMV2Bq--VvxBHoJMpS9boCz4sHVQ/viewform";
 
@@ -61,28 +70,28 @@ export interface GalleryItem {
 }
 
 export const SCHOOL_IMAGES = {
-  logo: "/images/logo.png",
-  hero: "/images/gallery/gal15.jpg",
-  aboutHighlight: "/images/gallery/gal22.jpg",
-  footerBanner: "/images/footer-banner.png",
+  logo: withBasePath("/images/logo.png"),
+  hero: withBasePath("/images/gallery/gal15.jpg"),
+  aboutHighlight: withBasePath("/images/gallery/gal22.jpg"),
+  footerBanner: withBasePath("/images/footer-banner.png"),
   campusPreview: [
     {
-      src: "/images/gallery/gal15.jpg",
+      src: withBasePath("/images/gallery/gal15.jpg"),
       title: "Montessori Wooden Puzzles & Guides",
       category: "Montessori Materials",
     },
     {
-      src: "/images/gallery/gal13.jpg",
+      src: withBasePath("/images/gallery/gal13.jpg"),
       title: "Child-Scaled Prepared Classroom",
       category: "Indoor Montessori Classroom",
     },
     {
-      src: "/images/gallery/gal16.jpg",
+      src: withBasePath("/images/gallery/gal16.jpg"),
       title: "Early Numeracy 1–10 Sequencing",
       category: "Montessori Materials",
     },
     {
-      src: "/images/gallery/gal11.jpg",
+      src: withBasePath("/images/gallery/gal11.jpg"),
       title: "Basanta Utsav Flower Celebration",
       category: "Cultural Celebrations",
     },
@@ -338,7 +347,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Co-Founder & Montessori Directress",
     bio: "Guided by a deep respect for early childhood, Mrs. Debjani Bardhan shapes the prepared environment at Sunshine Square—ensuring every child ages 1.8 to 6 years feels seen, unhurried, and inspired to explore.",
     focus: "Montessori Pedagogy, Prepared Environment & Child Observation",
-    image: "/images/about/debjani-bardhan.jpg",
+    image: withBasePath("/images/about/debjani-bardhan.jpg"),
   },
   {
     id: "soumita-roy",
@@ -346,7 +355,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Co-Founder & Early Years Lead",
     bio: "With warmth and attentive care, Mrs. Soumita Roy nurtures the daily rhythm of our classrooms—supporting gentle transitions from home to school, language richness, and joyful social confidence.",
     focus: "Early Years Care, Sensorial Discovery & Parent Partnership",
-    image: "/images/about/soumita-roy.jpg",
+    image: withBasePath("/images/about/soumita-roy.jpg"),
   },
 ];
 
@@ -489,7 +498,7 @@ export const MONTESSORI_AREAS: MontessoriArea[] = [
   },
 ];
 
-export const GALLERY_ITEMS: GalleryItem[] = [
+const RAW_GALLERY_ITEMS: GalleryItem[] = [
   { id: "gal15", title: "Montessori Wooden Puzzles & Guides", category: "Montessori Materials", caption: "Children working with wooden peg puzzles, geometric solids, and guides.", imagePath: "/images/gallery/gal15.jpg" },
   { id: "gal13", title: "Prepared Classroom & Child-Scaled Shelves", category: "Indoor Montessori Classroom", caption: "Chalkboards, low shelves, and child-sized tables ready for morning work.", imagePath: "/images/gallery/gal13.jpg" },
   { id: "gal16", title: "Early Numeracy 1–10 Sequencing", category: "Montessori Materials", caption: "Sequencing number cards 1 to 10 at the red Montessori table.", imagePath: "/images/gallery/gal16.jpg" },
@@ -515,6 +524,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   { id: "gal12", title: "Outdoor Lawn & Learning Mats", category: "Annual Sports Day", caption: "Outdoor play on giant alphabet and solar system floor mats.", imagePath: "/images/gallery/gal12.jpg" },
   { id: "gal24", title: "Sunshine Square Teaching Team", category: "Indoor Montessori Classroom", caption: "Our dedicated educators gathered together at the Rajarhat campus.", imagePath: "/images/gallery/gal24.jpg" },
 ];
+
+export const GALLERY_ITEMS: GalleryItem[] = RAW_GALLERY_ITEMS.map((item) => ({
+  ...item,
+  imagePath: withBasePath(item.imagePath),
+}));
 
 export const ADMISSION_STEPS = [
   {
